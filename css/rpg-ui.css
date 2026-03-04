@@ -84,10 +84,12 @@
 
 /* ── Battle Screen Layout ───────────────────────────────────────── */
 #screen-battle {
-  display: grid;
   grid-template-columns: var(--sabrina-panel-width) 1fr;
   grid-template-rows: 1fr var(--hud-height);
   gap: 0;
+}
+#screen-battle.screen--active {
+  display: grid;
 }
 
 /* ── Sabrina Panel ──────────────────────────────────────────────── */

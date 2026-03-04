@@ -59,6 +59,9 @@ const Battle = {
   },
 
   submit() {
+    const submitBtn = document.getElementById('btn-submit-answer');
+    if (submitBtn) submitBtn.disabled = true;
+
     const s = State.get();
     const idx = s.battle.questionIndex;
     const q = this._questions[idx];
@@ -67,6 +70,7 @@ const Battle = {
 
     if (rawAnswer === null || rawAnswer === '') {
       setSabrinaDialogue("Put an answer in first. I'm waiting.", 'disappointed', true);
+      if (submitBtn) submitBtn.disabled = false;
       return;
     }
 

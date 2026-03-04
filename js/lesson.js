@@ -53,6 +53,5 @@ const Lesson = {
       worldId: this._currentWorldId,
       moduleId: this._currentModuleId
     });
-    Battle.start(this._currentWorldId, this._currentModuleId);
   }
 };
