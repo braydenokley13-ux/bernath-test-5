@@ -1,0 +1,340 @@
+/* ═══════════════════════════════════════════════════════════════════
+   SABRINA'S MATH DUNGEON — lesson.css
+   Lesson screen layout, formula blocks, diagrams
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Lesson Screen ──────────────────────────────────────────────── */
+#screen-lesson {
+  background: var(--color-bg);
+}
+
+.lesson-header {
+  background: var(--color-surface);
+  border-bottom: 4px solid var(--color-border-bright);
+  padding: var(--gap-md) var(--gap-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  flex-shrink: 0;
+}
+
+.lesson-title {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: var(--color-gold);
+  flex: 1;
+  text-align: center;
+}
+
+.lesson-progress {
+  font-family: var(--font-pixel);
+  font-size: 0.38rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Lesson Body ────────────────────────────────────────────────── */
+.lesson-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--gap-xl);
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Lesson Sections ────────────────────────────────────────────── */
+.lesson-section {
+  margin-bottom: var(--gap-xl);
+}
+
+.lesson-section-title {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--color-sabrina);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--gap-md);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--color-sabrina-dark);
+}
+
+.lesson-text {
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  color: var(--color-text);
+  line-height: 1.7;
+  margin-bottom: var(--gap-md);
+}
+
+/* ── Formula Box ────────────────────────────────────────────────── */
+.formula-box {
+  background: var(--color-surface-2);
+  border: 3px solid var(--color-gold);
+  padding: var(--gap-lg);
+  margin: var(--gap-md) 0;
+  text-align: center;
+  position: relative;
+}
+
+.formula-box::before {
+  content: "KEY FORMULA";
+  position: absolute;
+  top: -13px;
+  left: 16px;
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  color: var(--color-gold);
+  background: var(--color-bg);
+  padding: 0 8px;
+  letter-spacing: 0.1em;
+}
+
+.formula-label {
+  font-family: var(--font-pixel);
+  font-size: 0.42rem;
+  color: var(--color-gold-dark);
+  margin-bottom: var(--gap-sm);
+}
+
+.formula-main {
+  font-family: var(--font-ui);
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+
+/* ── Formula Reference Card (in overlay) ───────────────────────── */
+#formula-content {
+  padding: var(--gap-md);
+}
+
+#formula-content h2 {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--color-gold);
+  margin-bottom: var(--gap-md);
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+#formula-content .formula-ref-section {
+  margin-bottom: var(--gap-lg);
+}
+
+#formula-content .formula-ref-title {
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  color: var(--color-sabrina);
+  margin-bottom: var(--gap-sm);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-border-bright);
+}
+
+#formula-content .formula-ref-item {
+  display: flex;
+  gap: var(--gap-md);
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+#formula-content .formula-ref-name {
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  color: var(--color-text-muted);
+  min-width: 100px;
+}
+
+/* ── Worked Example ─────────────────────────────────────────────── */
+.worked-example {
+  background: var(--color-bg);
+  border: 3px solid var(--color-border-bright);
+  padding: var(--gap-md);
+  margin: var(--gap-md) 0;
+  position: relative;
+}
+
+.worked-example::before {
+  content: "WORKED EXAMPLE";
+  position: absolute;
+  top: -13px;
+  left: 16px;
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  color: var(--color-cyan);
+  background: var(--color-bg);
+  padding: 0 8px;
+  letter-spacing: 0.1em;
+}
+
+.example-problem {
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  color: var(--color-text);
+  margin-bottom: var(--gap-md);
+  padding-bottom: var(--gap-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.example-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.example-step {
+  display: flex;
+  gap: var(--gap-md);
+  align-items: baseline;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.example-step-num {
+  font-family: var(--font-pixel);
+  font-size: 0.38rem;
+  color: var(--color-cyan);
+  min-width: 30px;
+  flex-shrink: 0;
+}
+
+/* ── SVG Diagrams ───────────────────────────────────────────────── */
+.lesson-diagram {
+  display: flex;
+  justify-content: center;
+  margin: var(--gap-md) 0;
+}
+
+.lesson-diagram svg {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+}
+
+.diagram-label {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  fill: var(--color-text);
+}
+
+.diagram-formula-label {
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  fill: var(--color-gold);
+}
+
+/* ── Callout/Tip boxes ──────────────────────────────────────────── */
+.lesson-callout {
+  display: flex;
+  gap: var(--gap-md);
+  background: rgba(180, 79, 217, 0.1);
+  border-left: 4px solid var(--color-sabrina);
+  padding: var(--gap-md);
+  margin: var(--gap-md) 0;
+}
+
+.lesson-callout-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.lesson-callout-text {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.lesson-warning {
+  background: rgba(232, 48, 48, 0.1);
+  border-left-color: var(--color-red);
+}
+
+.lesson-tip {
+  background: rgba(245, 197, 24, 0.08);
+  border-left-color: var(--color-gold);
+}
+
+/* ── Definition box ─────────────────────────────────────────────── */
+.definition-box {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border-bright);
+  padding: var(--gap-md);
+  margin: var(--gap-sm) 0;
+}
+
+.definition-term {
+  font-family: var(--font-pixel);
+  font-size: 0.45rem;
+  color: var(--color-cyan);
+  margin-bottom: 6px;
+}
+
+.definition-body {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* ── Lesson Table ───────────────────────────────────────────────── */
+.lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--gap-md) 0;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+}
+
+.lesson-table th {
+  background: var(--color-surface-2);
+  border: 2px solid var(--color-border-bright);
+  padding: 8px 16px;
+  font-family: var(--font-pixel);
+  font-size: 0.38rem;
+  color: var(--color-gold);
+  text-align: left;
+}
+
+.lesson-table td {
+  border: 1px solid var(--color-border);
+  padding: 8px 16px;
+  color: var(--color-text);
+}
+
+.lesson-table tr:nth-child(even) td {
+  background: var(--color-surface);
+}
+
+/* ── Lesson Footer ──────────────────────────────────────────────── */
+.lesson-footer {
+  background: var(--color-surface);
+  border-top: 4px solid var(--color-border-bright);
+  padding: var(--gap-md) var(--gap-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-lg);
+  flex-shrink: 0;
+}
+
+.lesson-sabrina {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  flex: 1;
+}
+
+.lesson-sabrina .sabrina-mini-speech {
+  font-size: 1rem;
+  max-width: 500px;
+}
+
+#btn-start-battle {
+  font-size: 0.6rem;
+  padding: 14px 28px;
+  flex-shrink: 0;
+}

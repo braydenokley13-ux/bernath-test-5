@@ -1,0 +1,432 @@
+/* ═══════════════════════════════════════════════════════════════════
+   SABRINA'S MATH DUNGEON — main.css
+   Global variables, resets, layout
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* NES-inspired 16-color dark palette */
+  --color-bg:           #0d0d1a;
+  --color-bg-alt:       #12122a;
+  --color-surface:      #1a1a3a;
+  --color-surface-2:    #1f1f4a;
+  --color-border:       #2a2a6a;
+  --color-border-bright:#3a3aaa;
+
+  --color-accent:       #e94560;
+  --color-accent-dark:  #c02040;
+  --color-accent-2:     #7c3aed;
+  --color-gold:         #f5c518;
+  --color-gold-dark:    #c49a10;
+  --color-green:        #3dba4f;
+  --color-green-dark:   #2a8a38;
+  --color-red:          #e83030;
+  --color-red-dark:     #b01818;
+  --color-blue:         #3b82f6;
+  --color-blue-dark:    #2060c0;
+  --color-cyan:         #22d3ee;
+
+  /* Sabrina's signature purple */
+  --color-sabrina:      #b44fd9;
+  --color-sabrina-dark: #8020b0;
+
+  /* Text */
+  --color-text:         #e8e8f0;
+  --color-text-muted:   #6868a0;
+  --color-text-dim:     #4848808;
+
+  /* Typography */
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --font-ui:    'VT323', 'Courier New', monospace;
+
+  /* Spacing */
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 40px;
+
+  /* Border radius (pixel boxes have none or very small) */
+  --radius: 2px;
+
+  /* Battle layout */
+  --sabrina-panel-width: 280px;
+  --hud-height: 90px;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+button {
+  font-family: var(--font-pixel);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: var(--font-ui);
+  outline: none;
+}
+
+/* ── Screens ────────────────────────────────────────────────────── */
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.screen--active {
+  display: flex;
+  flex-direction: column;
+  animation: screen-enter 0.2s steps(4) forwards;
+}
+
+@keyframes screen-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RPG Buttons ────────────────────────────────────────────────── */
+.rpg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.08s steps(2), background 0.08s steps(2);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rpg-btn:active { transform: translate(2px, 2px); }
+.rpg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.rpg-btn:disabled:active { transform: none; }
+
+.rpg-btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent-dark);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--color-accent-dark);
+}
+.rpg-btn--primary:hover { background: #ff5070; }
+.rpg-btn--primary:active { box-shadow: 1px 1px 0 var(--color-accent-dark); }
+
+.rpg-btn--secondary {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-bright);
+  color: var(--color-text);
+  box-shadow: 4px 4px 0 var(--color-border);
+}
+.rpg-btn--secondary:hover { background: var(--color-surface); border-color: var(--color-sabrina); }
+
+.rpg-btn--ghost {
+  background: transparent;
+  border-color: var(--color-border-bright);
+  color: var(--color-text-muted);
+}
+.rpg-btn--ghost:hover { border-color: var(--color-sabrina); color: var(--color-sabrina); }
+
+.rpg-btn--danger {
+  background: var(--color-red-dark);
+  border-color: #800000;
+  color: #fff;
+  box-shadow: 4px 4px 0 #500000;
+}
+.rpg-btn--danger:hover { background: var(--color-red); }
+
+.rpg-btn--toggle {
+  background: var(--color-green-dark);
+  border-color: #1a6020;
+  color: #fff;
+  min-width: 120px;
+}
+.rpg-btn--toggle.off {
+  background: var(--color-red-dark);
+  border-color: #800000;
+}
+
+.rpg-btn--action {
+  background: var(--color-accent);
+  border-color: var(--color-accent-dark);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--color-accent-dark);
+  font-size: 0.65rem;
+  padding: 12px 32px;
+}
+
+.rpg-btn--hint {
+  background: var(--color-accent-2);
+  border-color: #5020b0;
+  color: #fff;
+  box-shadow: 3px 3px 0 #5020b0;
+  font-size: 0.45rem;
+}
+
+.rpg-btn--skip {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-bright);
+  color: var(--color-text-muted);
+  font-size: 0.45rem;
+}
+
+.rpg-btn--formula {
+  background: var(--color-gold-dark);
+  border-color: #8a6000;
+  color: #111;
+  font-size: 0.45rem;
+}
+
+/* ── RPG Input ──────────────────────────────────────────────────── */
+.rpg-input {
+  background: var(--color-bg);
+  border: 3px solid var(--color-border-bright);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
+  padding: 8px 16px;
+  width: 100%;
+  caret-color: var(--color-sabrina);
+}
+.rpg-input:focus {
+  border-color: var(--color-sabrina);
+  box-shadow: 0 0 0 2px var(--color-sabrina-dark);
+}
+.rpg-input::placeholder { color: var(--color-text-muted); }
+
+/* ── Stat Bars ──────────────────────────────────────────────────── */
+.stat-bar {
+  height: 14px;
+  background: #111;
+  border: 2px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+}
+
+.stat-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(0,0,0,0.3) calc(10% - 1px),
+    rgba(0,0,0,0.3) 10%
+  );
+  pointer-events: none;
+}
+
+.stat-bar__fill {
+  height: 100%;
+  transition: width 0.4s steps(10);
+}
+
+.stat-bar--hp   .stat-bar__fill { background: var(--color-green); }
+.stat-bar--mp   .stat-bar__fill { background: var(--color-blue); }
+.stat-bar--xp   .stat-bar__fill { background: var(--color-gold); }
+
+/* ── Class Badges ───────────────────────────────────────────────── */
+.class-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.class-badge.student    { background: #334; color: #aaa; border: 1px solid #446; }
+.class-badge.mathlete   { background: #1a3a1a; color: var(--color-green); border: 1px solid var(--color-green-dark); }
+.class-badge.wizard     { background: #2a1a4a; color: var(--color-accent-2); border: 1px solid #5020b0; }
+.class-badge.engineer   { background: #3a2a00; color: var(--color-gold); border: 1px solid var(--color-gold-dark); }
+
+/* ── Pixel text utility ─────────────────────────────────────────── */
+.pixel-text { font-family: var(--font-pixel); font-size: 0.65rem; }
+
+/* ── Dialogue Box ───────────────────────────────────────────────── */
+.dialogue-box {
+  background: var(--color-surface);
+  border: 3px solid var(--color-sabrina);
+  padding: 12px 16px;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  color: var(--color-text);
+  position: relative;
+  line-height: 1.5;
+}
+
+.dialogue-box::before {
+  content: "SABRINA";
+  position: absolute;
+  top: -14px;
+  left: 12px;
+  font-family: var(--font-pixel);
+  font-size: 0.38rem;
+  color: var(--color-sabrina);
+  background: var(--color-bg-alt);
+  padding: 0 6px;
+  letter-spacing: 0.1em;
+}
+
+.dialogue-cursor {
+  animation: blink 0.8s steps(1) infinite;
+  color: var(--color-sabrina);
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Stars ──────────────────────────────────────────────────────── */
+.star {
+  font-size: 2.5rem;
+  color: var(--color-text-muted);
+  transition: color 0.3s, transform 0.3s;
+}
+.star.filled {
+  color: var(--color-gold);
+  transform: scale(1.2);
+  animation: star-pop 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes star-pop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.4); }
+  100% { transform: scale(1.2); }
+}
+
+/* ── XP Popup ───────────────────────────────────────────────────── */
+.xp-popup {
+  position: fixed;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  color: var(--color-gold);
+  pointer-events: none;
+  z-index: 9999;
+  animation: xp-float 1.5s ease-out forwards;
+}
+
+@keyframes xp-float {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-60px); }
+}
+
+/* ── Back Button ─────────────────────────────────────────────────── */
+.back-btn { font-size: 0.45rem; padding: 8px 14px; }
+
+/* ── Confirm Overlay ────────────────────────────────────────────── */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-box {
+  background: var(--color-surface);
+  border: 4px solid var(--color-accent);
+  padding: var(--gap-xl);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.confirm-title {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  color: var(--color-accent);
+  margin-bottom: var(--gap-md);
+}
+
+.confirm-text {
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--gap-lg);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: var(--gap-md);
+  justify-content: center;
+}
+
+/* ── Formula Overlay ────────────────────────────────────────────── */
+.formula-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.formula-overlay-content {
+  background: var(--color-surface);
+  border: 4px solid var(--color-gold);
+  padding: var(--gap-lg);
+  max-width: 700px;
+  width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.formula-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--color-red-dark);
+  border: 2px solid #800000;
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* ── Scrollbar styling ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border-bright); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-sabrina); }
+
+/* ── Utility ────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.text-gold { color: var(--color-gold); }
+.text-green { color: var(--color-green); }
+.text-red { color: var(--color-red); }
+.text-sabrina { color: var(--color-sabrina); }
+
+/* KaTeX overrides for dark theme */
+.katex { color: var(--color-text) !important; font-size: 1.1em; }
+.katex-display { margin: 0.8em 0; }

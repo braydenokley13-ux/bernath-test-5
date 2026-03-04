@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabrina's Math Dungeon</title>
+
+  <!-- Pixel Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="window.katexReady = true;"></script>
+
+  <!-- Game CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pixel-art.css">
+  <link rel="stylesheet" href="css/rpg-ui.css">
+  <link rel="stylesheet" href="css/world-map.css">
+  <link rel="stylesheet" href="css/lesson.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: TITLE                                                      -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-title" class="screen screen--active">
+  <div class="title-bg">
+    <div class="title-stars"></div>
+    <div class="title-content">
+      <div class="title-logo">
+        <div class="title-logo__top">★ SABRINA'S ★</div>
+        <div class="title-logo__main">MATH<br>DUNGEON</div>
+        <div class="title-logo__sub">A PRECALCULUS RPG</div>
+      </div>
+
+      <div class="title-sabrina-preview">
+        <div class="sabrina-sprite sabrina-sprite--default title-sprite"></div>
+        <div class="title-speech-bubble">
+          "Think you can handle real math?<br>
+          <em>Adorable.</em> Let's find out."
+        </div>
+      </div>
+
+      <div class="title-menu" id="title-menu">
+        <div id="title-new-section">
+          <input type="text" id="player-name-input" class="rpg-input" placeholder="Enter your name..." maxlength="16" autocomplete="off">
+          <button class="rpg-btn rpg-btn--primary" id="btn-new-game">▶ BEGIN SUFFERING</button>
+        </div>
+        <div id="title-continue-section" style="display:none">
+          <div class="title-save-info" id="title-save-info"></div>
+          <button class="rpg-btn rpg-btn--primary" id="btn-continue">▶ CONTINUE</button>
+          <button class="rpg-btn rpg-btn--secondary" id="btn-new-from-continue">NEW GAME</button>
+        </div>
+        <button class="rpg-btn rpg-btn--ghost" id="btn-title-settings">⚙ SETTINGS</button>
+      </div>
+
+      <div class="title-version">v1.0 · GitHub Pages Edition</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: WORLD MAP                                                  -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-world-map" class="screen">
+  <div class="world-map-header">
+    <div class="wm-player-info">
+      <span id="wm-player-name" class="pixel-text"></span>
+      <span id="wm-class-badge" class="class-badge"></span>
+    </div>
+    <div class="wm-stats">
+      <span class="stat-chip">LVL <span id="wm-level">1</span></span>
+      <span class="stat-chip">XP <span id="wm-xp">0</span></span>
+    </div>
+    <button class="rpg-btn rpg-btn--ghost wm-settings-btn" id="btn-wm-settings">⚙</button>
+  </div>
+
+  <div class="world-map-canvas" id="world-map-canvas">
+    <!-- World nodes injected by JS -->
+  </div>
+
+  <div class="world-map-footer">
+    <div class="sabrina-mini-panel">
+      <div class="sabrina-sprite sabrina-sprite--default sabrina-mini"></div>
+      <div class="sabrina-mini-speech" id="wm-sabrina-speech">
+        "Pick a world. Or stand there. I have time."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: MODULE SELECT                                              -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-module-select" class="screen">
+  <div class="module-select-header">
+    <button class="rpg-btn rpg-btn--ghost back-btn" id="btn-ms-back">◀ WORLD MAP</button>
+    <div class="module-select-title" id="ms-world-title">WORLD 1</div>
+    <div class="module-select-subtitle" id="ms-world-subtitle">THE SINE WASTES</div>
+  </div>
+
+  <div class="module-grid" id="module-grid">
+    <!-- Module nodes injected by JS -->
+  </div>
+
+  <div class="ms-sabrina-panel">
+    <div class="sabrina-sprite sabrina-sprite--default sabrina-mini"></div>
+    <div class="sabrina-mini-speech" id="ms-sabrina-speech">
+      "Choose your poison."
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: LESSON                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-lesson" class="screen">
+  <div class="lesson-header">
+    <button class="rpg-btn rpg-btn--ghost back-btn" id="btn-lesson-back">◀ MODULES</button>
+    <div class="lesson-title" id="lesson-title">LESSON TITLE</div>
+    <div class="lesson-progress" id="lesson-progress">MODULE 1 OF 5</div>
+  </div>
+
+  <div class="lesson-body" id="lesson-body">
+    <!-- Lesson content injected by JS -->
+  </div>
+
+  <div class="lesson-footer">
+    <div class="lesson-sabrina">
+      <div class="sabrina-sprite sabrina-sprite--default sabrina-mini"></div>
+      <div class="sabrina-mini-speech" id="lesson-sabrina-speech">
+        "Try to absorb something. Anything."
+      </div>
+    </div>
+    <button class="rpg-btn rpg-btn--primary" id="btn-start-battle">
+      ⚔ ENTER BATTLE
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: BATTLE                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-battle" class="screen">
+  <!-- Sabrina Panel -->
+  <div class="battle-sabrina-panel">
+    <div class="sabrina-nameplate">PROF. SABRINA BERNATH</div>
+    <div class="sabrina-sprite sabrina-sprite--default" id="battle-sabrina-sprite"></div>
+    <div class="dialogue-box" id="battle-dialogue">
+      <span id="battle-dialogue-text">Let's see what you've got.</span>
+      <span class="dialogue-cursor">▮</span>
+    </div>
+  </div>
+
+  <!-- Battle Arena -->
+  <div class="battle-arena">
+    <div class="battle-header">
+      <div class="battle-module-name" id="battle-module-name">MODULE</div>
+      <div class="battle-question-counter" id="battle-q-counter">Q 1/5</div>
+    </div>
+
+    <div class="question-display" id="question-display">
+      <!-- Question content injected by JS -->
+    </div>
+
+    <div class="answer-area" id="answer-area">
+      <!-- Answer UI injected by JS (numeric input or MC buttons) -->
+    </div>
+
+    <div class="battle-actions">
+      <button class="rpg-btn rpg-btn--action" id="btn-submit-answer">⚔ ATTACK</button>
+      <button class="rpg-btn rpg-btn--hint" id="btn-use-hint" title="Use Hint">
+        💡 HINT <span id="hint-cost-label">(20 XP)</span>
+      </button>
+      <button class="rpg-btn rpg-btn--skip" id="btn-use-skip" title="Skip Question">
+        ⏭ SKIP <span class="item-cost">(50 XP)</span>
+      </button>
+      <button class="rpg-btn rpg-btn--formula" id="btn-formula-card" title="Formula Reference">
+        📜 FORMULA <span class="item-cost">(15 XP)</span>
+      </button>
+    </div>
+
+    <div class="hint-display" id="hint-display" style="display:none">
+      <!-- Step-by-step hints appear here -->
+    </div>
+  </div>
+
+  <!-- HUD Strip -->
+  <div class="battle-hud">
+    <div class="hud-section">
+      <div class="hud-label">HP</div>
+      <div class="stat-bar stat-bar--hp">
+        <div class="stat-bar__fill" id="hud-hp-fill" style="width:100%"></div>
+      </div>
+      <div class="hud-value"><span id="hud-hp">100</span>/<span id="hud-maxhp">100</span></div>
+    </div>
+
+    <div class="hud-section">
+      <div class="hud-label">MP</div>
+      <div class="stat-bar stat-bar--mp">
+        <div class="stat-bar__fill" id="hud-mp-fill" style="width:100%"></div>
+      </div>
+      <div class="hud-value"><span id="hud-mp">20</span>/<span id="hud-maxmp">20</span></div>
+    </div>
+
+    <div class="hud-section">
+      <div class="hud-label">XP EARNED</div>
+      <div class="hud-xp-value" id="hud-xp-earned">0</div>
+    </div>
+
+    <div class="hud-section">
+      <div class="hud-label">STREAK</div>
+      <div class="hud-streak" id="hud-streak">0 🔥</div>
+    </div>
+
+    <div class="hud-section">
+      <div class="hud-label">LEVEL</div>
+      <div class="hud-level" id="hud-level">1</div>
+      <div class="hud-class" id="hud-class">STUDENT</div>
+    </div>
+  </div>
+</div>
+
+<!-- Formula Reference Overlay -->
+<div id="formula-overlay" class="formula-overlay" style="display:none">
+  <div class="formula-overlay-content">
+    <button class="formula-close-btn" id="btn-close-formula">✕ CLOSE</button>
+    <div id="formula-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: BATTLE RESULT                                              -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-battle-result" class="screen">
+  <div class="result-content">
+    <div class="result-header" id="result-header">BATTLE COMPLETE</div>
+
+    <div class="result-sabrina">
+      <div class="sabrina-sprite" id="result-sabrina-sprite"></div>
+      <div class="dialogue-box">
+        <span id="result-sabrina-text"></span>
+      </div>
+    </div>
+
+    <div class="result-stars" id="result-stars">
+      <span class="star" id="star-1">☆</span>
+      <span class="star" id="star-2">☆</span>
+      <span class="star" id="star-3">☆</span>
+    </div>
+
+    <div class="result-stats">
+      <div class="result-stat">
+        <div class="result-stat-label">XP EARNED</div>
+        <div class="result-stat-value" id="result-xp">+0</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-label">ACCURACY</div>
+        <div class="result-stat-value" id="result-accuracy">0%</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-label">BEST STREAK</div>
+        <div class="result-stat-value" id="result-streak">0</div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="rpg-btn rpg-btn--primary" id="btn-result-continue">▶ CONTINUE</button>
+      <button class="rpg-btn rpg-btn--secondary" id="btn-result-retry">↺ RETRY</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: LEVEL UP                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-level-up" class="screen">
+  <div class="levelup-content">
+    <div class="levelup-flash"></div>
+    <div class="levelup-title">LEVEL UP!</div>
+    <div class="levelup-level" id="levelup-level">LEVEL 6</div>
+    <div class="levelup-class-change" id="levelup-class-change" style="display:none">
+      <div class="levelup-class-label">CLASS UNLOCKED</div>
+      <div class="levelup-class-name" id="levelup-class-name">MATHLETE</div>
+      <div class="levelup-class-desc" id="levelup-class-desc">+10% XP on all correct answers</div>
+    </div>
+    <div class="levelup-sabrina">
+      <div class="sabrina-sprite sabrina-sprite--reluctantly_impressed"></div>
+      <div class="dialogue-box">
+        <span id="levelup-sabrina-text"></span>
+      </div>
+    </div>
+    <button class="rpg-btn rpg-btn--primary" id="btn-levelup-continue">▶ CONTINUE</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  SCREEN: SETTINGS                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="screen-settings" class="screen">
+  <div class="settings-content">
+    <div class="settings-title">⚙ SETTINGS</div>
+
+    <div class="settings-section">
+      <div class="settings-row">
+        <span class="settings-label">SOUND</span>
+        <button class="rpg-btn rpg-btn--toggle" id="btn-toggle-sound">ON</button>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">SABRINA ROAST LEVEL</span>
+        <button class="rpg-btn rpg-btn--toggle" id="btn-toggle-roast">FULL CHAOS</button>
+      </div>
+    </div>
+
+    <div class="settings-section settings-danger">
+      <div class="settings-row">
+        <span class="settings-label">RESET ALL PROGRESS</span>
+        <button class="rpg-btn rpg-btn--danger" id="btn-reset-game">RESET</button>
+      </div>
+    </div>
+
+    <div class="settings-save-info">
+      <div class="save-info-label">SAVE DATA</div>
+      <div class="save-info-detail" id="settings-save-detail">Stored in browser localStorage</div>
+    </div>
+
+    <button class="rpg-btn rpg-btn--primary" id="btn-settings-back">◀ BACK</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--  GLOBAL OVERLAYS                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+
+<!-- Confirm dialog -->
+<div id="confirm-overlay" class="confirm-overlay" style="display:none">
+  <div class="confirm-box">
+    <div class="confirm-title" id="confirm-title">Are you sure?</div>
+    <div class="confirm-text" id="confirm-text"></div>
+    <div class="confirm-actions">
+      <button class="rpg-btn rpg-btn--danger" id="btn-confirm-yes">YES</button>
+      <button class="rpg-btn rpg-btn--secondary" id="btn-confirm-no">NO</button>
+    </div>
+  </div>
+</div>
+
+<!-- XP Popup -->
+<div id="xp-popup" class="xp-popup" style="display:none">+<span id="xp-popup-value">0</span> XP</div>
+
+<!-- Game Data Scripts -->
+<script src="data/world1-sines.js"></script>
+<script src="data/world2-cosines.js"></script>
+<script src="data/world3-parametric.js"></script>
+<script src="data/world4-polar.js"></script>
+
+<!-- Game Engine Scripts -->
+<script src="js/state.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/sabrina.js"></script>
+<script src="js/player.js"></script>
+<script src="js/question-engine.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/world-map.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
